@@ -1,0 +1,49 @@
+// Variáveis protegidas (imutáveis)
+const saldoReal = 0;
+const assinaturaNormalReal = false;
+const assinaturaPremiumReal = false;
+
+// Variáveis de teste (podem ser ativadas sem quebrar o const)
+let modoTesteAtivo = false;
+
+// Funções que o site usa para pegar status
+function getSaldo() {
+    return modoTesteAtivo ? 100 : saldoReal;
+}
+
+function getAssinaturaNormal() {
+    return modoTesteAtivo ? true : assinaturaNormalReal;
+}
+
+function getAssinaturaPremium() {
+    return modoTesteAtivo ? true : assinaturaPremiumReal;
+}
+
+// Função igual ao vídeo — ativa modo teste
+function ativarModoTeste() {
+    modoTesteAtivo = true;
+
+    atualizarStatusUsuario();
+    console.log("✔ Modo Teste Ativado!");
+}
+
+// Atualiza o painel do site
+function atualizarStatusUsuario() {
+    const saldoHTML = document.getElementById("statusSaldo");
+    const assHTML = document.getElementById("statusAssinatura");
+
+    saldoHTML.innerText = getSaldo() > 0 ? "✔" : "X";
+    assHTML.innerText = (getAssinaturaNormal() || getAssinaturaPremium()) ? "✔" : "X";
+}
+
+// Botão "Iniciar Sinais"
+function iniciar() {
+    if (!getAssinaturaNormal() && !getAssinaturaPremium()) {
+        document.getElementById("msgAviso").innerText = "Faça uma recarga para continuar.";
+        return;
+    }
+
+    document.getElementById("msgAviso").innerText = "";
+    console.log("Iniciando análise...");
+    iniciarAnalise(); // sua função principal
+}
